@@ -11584,7 +11584,7 @@ boot-tested.
 +{}
 --- /dev/null
 +++ b/kernel/sched/alt_sched.h
-@@ -0,0 +1,1021 @@
+@@ -0,0 +1,1020 @@
 +#ifndef _KERNEL_SCHED_ALT_SCHED_H
 +#define _KERNEL_SCHED_ALT_SCHED_H
 +
