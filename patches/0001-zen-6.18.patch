@@ -11584,7 +11584,7 @@ boot-tested.
 +{}
 --- /dev/null
 +++ b/kernel/sched/alt_sched.h
-@@ -0,0 +1,1015 @@
+@@ -0,0 +1,1021 @@
 +#ifndef _KERNEL_SCHED_ALT_SCHED_H
 +#define _KERNEL_SCHED_ALT_SCHED_H
 +
@@ -11852,6 +11852,11 @@ boot-tested.
 +#define task_rq(p)		cpu_rq(task_cpu(p))
 +#define cpu_curr(cpu)		(cpu_rq(cpu)->curr)
 +#define raw_rq()		raw_cpu_ptr(&runqueues)
++
++static inline bool idle_rq(struct rq *rq)
++{
++	return rq->curr == rq->idle && !rq->nr_running && !rq->ttwu_pending;
++}
 +
 +#ifdef CONFIG_SYSCTL
 +void register_sched_domain_sysctl(void);

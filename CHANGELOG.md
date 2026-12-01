@@ -17,6 +17,8 @@
 - `patches/0001-zen-6.18.patch` updated for Linux 6.18.66 LTS:
   - `net/ipv4/tcp.c`: anchored `tp->fast_ack_mode = 0;` after the backported
     `tp->rcv_collapse_credit = 0;`.
+  - `kernel/sched/alt_sched.h`: added `idle_rq()` (called by `idle_cpu()` in
+    `kernel/sched/syscalls.c` in 6.18.66).
   Verified clean with `patch -p1 --batch --forward --dry-run` against Linux
   6.18.66.
 
