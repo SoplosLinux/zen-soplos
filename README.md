@@ -33,8 +33,8 @@ zen-kernel hasn't published one yet.
 | `patches/0001-zen-7.1.patch` | Linux 7.1.5 | zen-kernel `v7.1.4-zen1` release |
 | `patches/0001-zen-7.2.patch` | Linux 7.2.x (whole line, see 1.1.7) | zen-kernel `v7.1.8-zen1` release |
 | `patches/0001-zen-7.2.9.patch` | Linux 7.2.9 | zen-kernel `v7.1.8-zen1` rebase for Linux 7.2.9 |
-| `patches/0001-zen-7.3.patch` | Linux 7.3.x | 7.2.9 patch + Project C `prjc_v7.3-r0` scheduler (see below) |
-| `patches/0001-zen-6.18.patch` | Linux 6.18 LTS (6.18.62) | zen-kernel `v6.18.13-zen1` release, rebased by a three-way merge |
+| `patches/0001-zen-7.3.patch` | Linux 7.3.x (through 7.3.7) | 7.2.9 patch + Project C `prjc_v7.3-r0` scheduler (see below) |
+| `patches/0001-zen-6.18.patch` | Linux 6.18 LTS (6.18.66) | zen-kernel `v6.18.13-zen1` release, rebased by a three-way merge |
 
 No `v7.1.5-zen*` or `v7.2-zen*` release existed upstream at the time these
 rebases were made — zen-kernel typically publishes within days of each
@@ -243,12 +243,12 @@ behind, check with `--dry-run` before assuming the file still applies.
 
 ## Status
 
-- **6.18 LTS (6.18.62):** verified with `patch -p1 --fuzz=0` against the
-  kernel.org `v6.18.62` tarball (112 files, no offset, no fuzz, no rejects).
-  The x86-64 ISA level patch applies after it exactly as it does on the plain
-  6.18.62. The scheduler (`alt_core.c`) was brought up to date with the
-  scheduler API of 6.18.62 after the first compile failed (see the
-  CHANGELOG, 1.3.1). **Not yet compiled completely or boot-tested:** the merge
+- **6.18 LTS (6.18.66):** verified with `patch -p1 --batch --forward --dry-run`
+  against the kernel.org `v6.18.66` tarball (no rejects; `net/ipv4/tcp.c`
+  updated for `tp->rcv_collapse_credit = 0;`, see CHANGELOG 1.3.2). The x86-64
+  ISA level patch applies after it. The scheduler (`alt_core.c`) was brought up
+  to date with the scheduler API of 6.18.62 after the first compile failed (see
+  CHANGELOG 1.3.1). **Not yet compiled completely or boot-tested:** the merge
   of the BBRv3 code with the AccECN of the stable tree has to be compiled
   before it is trusted.
 - **7.1.5:** verified with `patch -p1 --dry-run` (all 113 files clean, no
@@ -263,10 +263,10 @@ behind, check with `--dry-run` before assuming the file still applies.
 - **7.2.9:** verified with `patch -p1 --dry-run` (all 113 files 100% clean, 0
   rejects) against official Linux 7.2.9 sources. Stripped `arch/x86/Makefile`
   hunk to prevent ISA level (V2/V3/V4) build conflicts.
-- **7.3:** verified with `patch -p1 --dry-run` against the kernel.org `v7.3`
-  tarball (98 files, no offset, no fuzz, no rejects; `Makefile` hunk also
-  checked against a 7.3.1 `SUBLEVEL`). **Not yet compiled or
-  boot-tested.**
+- **7.3 (7.3.7):** verified with `patch -p1 --batch --forward --dry-run`
+  against the kernel.org `v7.3.7` sources (no rejects; `sched.h`, `syscalls.c`,
+  and `tcp.c` updated for 7.3.7 drift, see CHANGELOG 1.3.2). **Not yet compiled
+  or boot-tested on 7.3.7.**
 - The GPU driver hunks (`amdgpu`, `i915`, `ttm`) and TCP/BBR3 hunks were not
   individually reviewed beyond the automated apply check — they touch
   subsystems unrelated to the scheduler and were not the reason either

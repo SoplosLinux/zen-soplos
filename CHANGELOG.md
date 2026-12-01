@@ -1,5 +1,25 @@
 # Changelog — zen-soplos
 
+## 1.3.2 — 2026-12-01
+
+### Fixed
+
+- `patches/0001-zen-7.3.patch` updated for Linux 7.3.7 (3 hunks failed on
+  point-release drift):
+  - `include/linux/sched.h`: kept `int iowait_cpu;` (added after `wake_cpu`)
+    outside the `#ifndef CONFIG_SCHED_ALT` block.
+  - `kernel/sched/syscalls.c`: updated `__sched_setscheduler()` context for
+    `cpuset_locked = false;` when releasing `cpuset_mutex`.
+  - `net/ipv4/tcp.c`: anchored `tp->fast_ack_mode = 0;` after the new
+    `tp->rcv_collapse_credit = 0;`.
+  Verified clean with `patch -p1 --batch --forward --dry-run` against Linux
+  7.3.7.
+- `patches/0001-zen-6.18.patch` updated for Linux 6.18.66 LTS:
+  - `net/ipv4/tcp.c`: anchored `tp->fast_ack_mode = 0;` after the backported
+    `tp->rcv_collapse_credit = 0;`.
+  Verified clean with `patch -p1 --batch --forward --dry-run` against Linux
+  6.18.66.
+
 ## 1.3.1 — 2026-11-08
 
 ### Fixed

@@ -1970,11 +1970,13 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  	unsigned int			wakee_flips;
  	unsigned long			wakee_flip_decay_ts;
  	struct task_struct		*last_wakee;
-@@ -880,12 +881,26 @@
+@@ -880,14 +881,28 @@
  	 */
  	int				recent_used_cpu;
  	int				wake_cpu;
 +#endif /* !CONFIG_SCHED_ALT */
+ 	/* CPU charged while is_blocked && in_iowait. */
+ 	int				iowait_cpu;
  
  	int				prio;
  	int				static_prio;
@@ -13797,7 +13799,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  	if (user) {
  #ifdef CONFIG_RT_GROUP_SCHED
  		/*
-@@ -635,16 +720,22 @@
+@@ -635,18 +720,24 @@
  			}
  		}
  	}
@@ -13811,8 +13813,10 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 +#else
  		task_rq_unlock(rq, p, &rf);
 +#endif /* !CONFIG_SCHED_ALT */
- 		if (cpuset_locked)
+ 		if (cpuset_locked) {
  			cpuset_unlock();
+ 			cpuset_locked = false;
+ 		}
  		goto recheck;
  	}
  
@@ -16935,10 +16939,10 @@ diff --git a/net/ipv4/tcp_bbr.c b/net/ipv4/tcp_bbr.c
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -3484,6 +3484,7 @@
- 	tp->rx_opt.dsack = 0;
+@@ -3496,6 +3496,7 @@
  	tp->rx_opt.num_sacks = 0;
  	tp->rcv_ooopack = 0;
+ 	tp->rcv_collapse_credit = 0;
 +	tp->fast_ack_mode = 0;
  
  
